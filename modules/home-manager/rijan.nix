@@ -21,6 +21,7 @@
     lazygit
     jq
     gh
+    difftastic
 
     # Editors
     helix

@@ -1,50 +1,49 @@
-{pkgs, ...}:
+{ pkgs, ... }:
 
+let
+  # R and RStudio use the same R release and package set. They need separate
+  # wrappers because RStudio overrides R_LIBS_SITE internally.
+  rPackageList = with pkgs.rPackages; [
+    tidyverse
+    languageserver
+    bslib
+    DT
+    ggpubr
+    shinyFiles
+    bigsnpr
+    ggExtra
+    plotly
+    shiny
+    ape
+    data_table
+    ggtree
+    microbenchmark
+    devtools
+    igraph
+    argparse
+    IRkernel
+    shinyBS
+    faraway
+    reactlog
+    leaps
+    GA
+    rlang
+    viridis
+    svglite
+    # phylotools  # Currently broken in nixos-unstable
+  ];
+
+  rWithPackages = pkgs.rWrapper.override {
+    packages = rPackageList;
+  };
+
+  rstudioWithPackages = pkgs.rstudioWrapper.override {
+    packages = rPackageList;
+  };
+in
 {
-  home.packages = with pkgs;
-  let
-    my_R_packages_list = with rPackages; [
-      tidyverse
-      rPackages.languageserver
-      bslib
-      ggplot2
-      DT
-      ggpubr
-      shinyFiles
-      bigsnpr
-      ggExtra
-      plotly
-      shiny
-      ape
-      data_table
-      ggtree
-      microbenchmark
-      devtools
-      igraph
-      dplyr
-      argparse
-      rPackages.IRkernel
-      shinyBS
-      faraway
-      reactlog
-      leaps
-      GA
-      rlang
-      viridis
-      svglite
-      purrr
-      # phylotools  # Currently broken in nixos-unstable
-    ];
-    
-    RStudio-with-my-packages = rstudioWrapper.override{
-      packages = my_R_packages_list;
-    };
-    R-with-my-packages = rWrapper.override{
-      packages = my_R_packages_list;
-    };
-  in
-    [
-      RStudio-with-my-packages
-      R-with-my-packages
-    ];
+  home.packages = [
+    rWithPackages
+    rstudioWithPackages
+  ];
 }

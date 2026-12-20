@@ -24,7 +24,6 @@
         mzmine             = final.callPackage ./pkgs/mzmine/default.nix { };
         snpeff             = final.callPackage ./pkgs/snpeff/default.nix { };
         edge-tts           = final.callPackage ./pkgs/edge-tts/default.nix { };
-        ferrite            = final.callPackage ./pkgs/ferrite/default.nix { };
 
         pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
           (python-final: python-prev: {
@@ -91,8 +90,7 @@
           plink2
           mzmine
           snpeff
-          edge-tts
-          ferrite;
+          edge-tts;
       };
     };
 }

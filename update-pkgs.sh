@@ -22,7 +22,6 @@ if [ $# -ge 1 ]; then
 fi
 
 # -- Fully automatic (GitHub source detection) --
-update ferrite           # fetchFromGitHub: OlaProeis/Ferrite
 update edge-tts          # fetchFromGitHub: rany2/edge-tts
 
 # -- Semi-automatic (need --url hint for version detection) --

@@ -16,6 +16,7 @@
       pysam
       ipykernel
       jupyterlab
+      mutagen
       genanki
       polars
       qtconsole

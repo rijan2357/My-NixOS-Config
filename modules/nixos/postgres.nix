@@ -21,4 +21,8 @@
       host    all       all   ::1/128        scram-sha-256
     '';
   };
+
+  # Keep PostgreSQL installed without starting it at boot. Start it only when
+  # needed with: sudo systemctl start postgresql.target
+  systemd.targets.postgresql.wantedBy = lib.mkForce [ ];
 }

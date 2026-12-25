@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 let
   # Shared runtime for small scripts. Keep project-specific and interactive
@@ -17,12 +17,22 @@ let
 
     # Personal automation and document processing
     mutagen
-    genanki
     pykeepass
     pdfminer-six
     pytesseract
   ]);
+
+  # Workflow-specific dependencies stay out of the shared scripting env.
+  txt2apk = pkgs.writers.writePython3Bin "txt2apk" {
+    libraries = [ pkgs.python3Packages.genanki ];
+
+    # The source still has long lines and a trailing blank line.
+    flakeIgnore = [ "E501" "W391" ];
+  } (builtins.readFile "${inputs.self}/scripts/txt2apk/txt2apk.py");
 in
 {
-  home.packages = [ scriptingPython ];
+  home.packages = [
+    scriptingPython
+    txt2apk
+  ];
 }

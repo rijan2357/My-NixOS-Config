@@ -63,7 +63,6 @@ in
     fish
     oils-for-unix
     ghostty
-    wezterm
     tmux
     zellij
     jujutsu
@@ -258,6 +257,29 @@ in
   programs.atuin = {
     enable = true;
     enableFishIntegration = true;
+    enableNushellIntegration = true;
+  };
+
+  programs.nushell = {
+    enable = true;
+  };
+
+  programs.alacritty = {
+    enable = true;
+
+    settings = {
+      # Start Nushell in Alacritty without changing the login shell.
+      terminal.shell.program = "${pkgs.nushell}/bin/nu";
+    };
+  };
+
+  programs.wezterm = {
+    enable = true;
+
+    settings = {
+      # Override the login shell only for WezTerm. Other terminals keep fish.
+      default_prog = [ "${pkgs.oils-for-unix}/bin/ysh" ];
+    };
   };
 
   # Rijan: For emacs

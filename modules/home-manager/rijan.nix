@@ -199,6 +199,8 @@ in
     # Desktop
     anki-bin
     authenticator
+    gnomeExtensions.run-or-raise
+    gnomeExtensions.copyous
     gnome-podcasts
     onedriver
     syncthing

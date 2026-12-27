@@ -199,8 +199,11 @@ in
     # Desktop
     anki-bin
     authenticator
-    gnomeExtensions.run-or-raise
+    gnomeExtensions.caffeine
     gnomeExtensions.copyous
+    gnomeExtensions.run-or-raise
+    gnomeExtensions.space-bar
+    gnomeExtensions.stopwatch
     gnome-podcasts
     onedriver
     syncthing
@@ -290,7 +293,8 @@ in
     enable = true;
     package = pkgs.emacs;
     extraPackages = epkgs: with epkgs; [
-        org-roam
+      org
+      org-roam
     ];
   };
 

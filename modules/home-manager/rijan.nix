@@ -83,6 +83,8 @@ in
     mousepad
     pi-coding-agent
     zed-editor
+    goose-cli
+    goose-desktop
 
     # Emacs profiles (both use the same programs.emacs.finalPackage)
     # GUI: emacs-stable / emacs-exp; TUI: add -nw.
@@ -161,6 +163,7 @@ in
     c2nim
     uv
     pixi
+    roc
 
     # Development — Debugging
     gdb

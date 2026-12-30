@@ -1,3 +1,11 @@
 = Overview
 
 I am re-writing my config or tyring to re-write my config. I will get around to it.
+
+= Updates
+
+# Pull the latest nixpkgs revision (security fixes and other updates)
+nix flake update nixpkgs
+
+# Build and activate the updated system
+sudo nixos-rebuild switch --flake .#nixos

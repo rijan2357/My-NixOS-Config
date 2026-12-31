@@ -164,6 +164,7 @@ in
     uv
     pixi
     roc
+    quarto
 
     # Development — Debugging
     gdb
@@ -202,10 +203,10 @@ in
     # Desktop
     anki-bin
     authenticator
+    gnomeExtensions.auto-move-windows
     gnomeExtensions.caffeine
     gnomeExtensions.copyous
     gnomeExtensions.run-or-raise
-    gnomeExtensions.space-bar
     gnomeExtensions.stopwatch
     gnome-podcasts
     onedriver
